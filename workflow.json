@@ -1,0 +1,217 @@
+{
+  "workflow_name": "Payroll Compliance Multi-Agent System",
+  "workflow_description": "Comprehensive payroll compliance analysis system with 1 manager and 8 specialized sub-agents",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Payroll Data Input",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 300 }
+    },
+    {
+      "id": "payroll_orchestrator",
+      "type": "Agent",
+      "label": "Payroll Orchestrator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6981973f1232615655494131",
+      "position": { "x": 400, "y": 300 }
+    },
+    {
+      "id": "pre_payroll_readiness",
+      "type": "Agent",
+      "label": "Pre-Payroll Readiness Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698196571232615655494109",
+      "position": { "x": 200, "y": 550 }
+    },
+    {
+      "id": "compliance_validation",
+      "type": "Agent",
+      "label": "Compliance & Validation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6981966c32554bdca2ee31a4",
+      "position": { "x": 400, "y": 550 }
+    },
+    {
+      "id": "classification_risk",
+      "type": "Agent",
+      "label": "Classification Risk Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6981968232554bdca2ee31a8",
+      "position": { "x": 600, "y": 550 }
+    },
+    {
+      "id": "anomaly_detection",
+      "type": "Agent",
+      "label": "Anomaly Detection Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698196a41232615655494118",
+      "position": { "x": 800, "y": 550 }
+    },
+    {
+      "id": "explanation_audit",
+      "type": "Agent",
+      "label": "Explanation & Audit Trail Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698196ba32554bdca2ee31b3",
+      "position": { "x": 1000, "y": 550 }
+    },
+    {
+      "id": "payroll_change_intelligence",
+      "type": "Agent",
+      "label": "Payroll Change Intelligence Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698196dd32554bdca2ee31c0",
+      "position": { "x": 1200, "y": 550 }
+    },
+    {
+      "id": "tax_filing_remittance",
+      "type": "Agent",
+      "label": "Tax Filing & Remittance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698196f732554bdca2ee31c6",
+      "position": { "x": 1400, "y": 550 }
+    },
+    {
+      "id": "benefits_compliance",
+      "type": "Agent",
+      "label": "Benefits Compliance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698197151232615655494127",
+      "position": { "x": 1600, "y": 550 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Compliance Report",
+      "nodeCategory": "end",
+      "position": { "x": 900, "y": 800 }
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "payroll_orchestrator" },
+    { "source": "payroll_orchestrator", "target": "pre_payroll_readiness" },
+    { "source": "payroll_orchestrator", "target": "compliance_validation" },
+    { "source": "payroll_orchestrator", "target": "classification_risk" },
+    { "source": "payroll_orchestrator", "target": "anomaly_detection" },
+    { "source": "payroll_orchestrator", "target": "explanation_audit" },
+    { "source": "payroll_orchestrator", "target": "payroll_change_intelligence" },
+    { "source": "payroll_orchestrator", "target": "tax_filing_remittance" },
+    { "source": "payroll_orchestrator", "target": "benefits_compliance" },
+    { "source": "pre_payroll_readiness", "target": "output_node" },
+    { "source": "compliance_validation", "target": "output_node" },
+    { "source": "classification_risk", "target": "output_node" },
+    { "source": "anomaly_detection", "target": "output_node" },
+    { "source": "explanation_audit", "target": "output_node" },
+    { "source": "payroll_change_intelligence", "target": "output_node" },
+    { "source": "tax_filing_remittance", "target": "output_node" },
+    { "source": "benefits_compliance", "target": "output_node" }
+  ],
+  "agents": [
+    {
+      "agent_id": "6981973f1232615655494131",
+      "name": "Payroll Orchestrator Agent",
+      "type": "manager",
+      "description": "Coordinates all 8 sub-agents across pre-payroll, post-payroll, and filing phases; aggregates results into unified compliance report",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "698196571232615655494109",
+        "6981966c32554bdca2ee31a4",
+        "6981968232554bdca2ee31a8",
+        "698196a41232615655494118",
+        "698196ba32554bdca2ee31b3",
+        "698196dd32554bdca2ee31c0",
+        "698196f732554bdca2ee31c6",
+        "698197151232615655494127"
+      ]
+    },
+    {
+      "agent_id": "698196571232615655494109",
+      "name": "Pre-Payroll Readiness Agent",
+      "type": "sub-agent",
+      "description": "Validates payroll data completeness, checks employee records, verifies hours/rates, flags missing information before processing",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6981966c32554bdca2ee31a4",
+      "name": "Compliance & Validation Agent",
+      "type": "sub-agent",
+      "description": "Validates against federal (FLSA, IRS) and state wage/hour laws, minimum wage compliance, overtime calculations, pay frequency requirements",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6981968232554bdca2ee31a8",
+      "name": "Classification Risk Agent",
+      "type": "sub-agent",
+      "description": "Assesses worker classification (W-2 vs 1099), identifies misclassification risks using IRS guidelines, flags high-risk contractors",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "698196a41232615655494118",
+      "name": "Anomaly Detection Agent",
+      "type": "sub-agent",
+      "description": "Identifies statistical outliers in pay amounts, hours worked, deductions; detects duplicate payments, unusual variances, potential fraud indicators",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "698196ba32554bdca2ee31b3",
+      "name": "Explanation & Audit Trail Agent",
+      "type": "sub-agent",
+      "description": "Generates detailed documentation for all payroll decisions, creates compliance narratives, prepares audit-ready explanations for regulatory review",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "agent_id": "698196dd32554bdca2ee31c0",
+      "name": "Payroll Change Intelligence Agent",
+      "type": "sub-agent",
+      "description": "Analyzes period-over-period changes, identifies period-over-period variances in headcount, compensation, benefits; explains drivers of payroll fluctuations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "agent_id": "698196f732554bdca2ee31c6",
+      "name": "Tax Filing & Remittance Agent",
+      "type": "sub-agent",
+      "description": "Calculates federal/state tax obligations, validates withholding accuracy, generates 941/940 preparation data, identifies filing deadlines and remittance requirements",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "698197151232615655494127",
+      "name": "Benefits Compliance Agent",
+      "type": "sub-agent",
+      "description": "Validates benefits deductions against plan rules, checks ACA compliance, verifies 401(k)/HSA contribution limits, flags benefits-related compliance issues",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    }
+  ],
+  "total_agents": 9,
+  "manager_agents": 1,
+  "sub_agents": 8,
+  "created_at": "2026-02-03T00:00:00Z"
+}

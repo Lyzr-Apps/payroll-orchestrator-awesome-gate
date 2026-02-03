@@ -1,0 +1,165 @@
+{
+  "agent_name": "Tax Filing & Remittance Agent",
+  "agent_id": "698196f732554bdca2ee31c6",
+  "agent_purpose": "calculator",
+  "description": "Calculates tax obligations and manages filing requirements",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "tax_compliance_status": "string",
+      "federal_tax_summary": {
+        "total_federal_withholding": "number",
+        "fica_employee": "number",
+        "fica_employer": "number",
+        "medicare_employee": "number",
+        "medicare_employer": "number",
+        "futa": "number"
+      },
+      "state_tax_summary": [
+        {
+          "state": "string",
+          "total_withholding": "number",
+          "sui_tax": "number"
+        }
+      ],
+      "form_941_data": {
+        "quarter": "string",
+        "total_wages": "number",
+        "total_tax": "number",
+        "status": "string"
+      },
+      "form_940_data": {
+        "year": "string",
+        "total_futa_wages": "number",
+        "total_futa_tax": "number",
+        "status": "string"
+      },
+      "filing_deadlines": [
+        {
+          "form_type": "string",
+          "due_date": "string",
+          "days_until_due": "number",
+          "status": "string"
+        }
+      ],
+      "withholding_issues": [
+        "any"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "tax_compliance_status": "compliant",
+      "federal_tax_summary": {
+        "total_federal_withholding": 68000.0,
+        "fica_employee": 16256.5,
+        "fica_employer": 16256.5,
+        "medicare_employee": 6162.5,
+        "medicare_employer": 6162.5,
+        "futa": 1275.0
+      },
+      "state_tax_summary": [
+        {
+          "state": "California",
+          "total_withholding": 21250.0,
+          "sui_tax": 2550.0
+        }
+      ],
+      "form_941_data": {
+        "quarter": "Q1 2026",
+        "total_wages": 425000.0,
+        "total_tax": 112812.0,
+        "status": "ready"
+      },
+      "form_940_data": {
+        "year": "2026",
+        "total_futa_wages": 425000.0,
+        "total_futa_tax": 1275.0,
+        "status": "incomplete"
+      },
+      "filing_deadlines": [
+        {
+          "form_type": "Form 941",
+          "due_date": "2026-02-28",
+          "days_until_due": 1101,
+          "status": "upcoming"
+        }
+      ],
+      "withholding_issues": [],
+      "recommendations": [
+        "Review SUI (State Unemployment Insurance) rate for California to confirm $2,550 is accurate based on your assigned experience rate.",
+        "Submit Form 941 for Q1 2026 by the February 28, 2026 deadline.",
+        "Ensure FUTA (Federal Unemployment) tax is correctly deposited if liability exceeds $500 in the quarter.",
+        "Verify Medicare and Social Security breakdown is correct as per current rates (FICA: 6.2% each, Medicare: 1.45% each), adjusted for wage base if applicable."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tax Filing & Remittance Agent",
+      "timestamp": "2024-06-13T13:35:09Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:50:14.215569",
+  "test_message_used": "Calculate a sample value for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "tax_compliance_status": "compliant",
+      "federal_tax_summary": {
+        "total_federal_withholding": 68000.0,
+        "fica_employee": 16256.5,
+        "fica_employer": 16256.5,
+        "medicare_employee": 6162.5,
+        "medicare_employer": 6162.5,
+        "futa": 1275.0
+      },
+      "state_tax_summary": [
+        {
+          "state": "California",
+          "total_withholding": 21250.0,
+          "sui_tax": 2550.0
+        }
+      ],
+      "form_941_data": {
+        "quarter": "Q1 2026",
+        "total_wages": 425000.0,
+        "total_tax": 112812.0,
+        "status": "ready"
+      },
+      "form_940_data": {
+        "year": "2026",
+        "total_futa_wages": 425000.0,
+        "total_futa_tax": 1275.0,
+        "status": "incomplete"
+      },
+      "filing_deadlines": [
+        {
+          "form_type": "Form 941",
+          "due_date": "2026-02-28",
+          "days_until_due": 1101,
+          "status": "upcoming"
+        }
+      ],
+      "withholding_issues": [],
+      "recommendations": [
+        "Review SUI (State Unemployment Insurance) rate for California to confirm $2,550 is accurate based on your assigned experience rate.",
+        "Submit Form 941 for Q1 2026 by the February 28, 2026 deadline.",
+        "Ensure FUTA (Federal Unemployment) tax is correctly deposited if liability exceeds $500 in the quarter.",
+        "Verify Medicare and Social Security breakdown is correct as per current rates (FICA: 6.2% each, Medicare: 1.45% each), adjusted for wage base if applicable."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tax Filing & Remittance Agent",
+      "timestamp": "2024-06-13T13:35:09Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,89 @@
+{
+  "agent_name": "Payroll Change Intelligence Agent",
+  "agent_id": "698196dd32554bdca2ee31c0",
+  "test_message": "Analyze payroll changes from last period: 5 salary increases (avg 4.2%), 3 department transfers, 2 classification changes from contractor to FTE, 1 benefits enrollment change.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-03T06:50:01.741695",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "analysis_period": "current period",
+      "comparison_period": "previous period",
+      "overall_change_summary": {
+        "total_payroll_change_amount": null,
+        "total_payroll_change_percentage": null,
+        "headcount_change": 2,
+        "headcount_change_percentage": null
+      },
+      "variances_detected": [
+        {
+          "variance_type": "compensation",
+          "current_value": null,
+          "previous_value": null,
+          "change_amount": null,
+          "change_percentage": 4.2,
+          "driver_explanation": "5 employees received salary increases averaging 4.2%, directly increasing total compensation outlay."
+        },
+        {
+          "variance_type": "headcount",
+          "current_value": null,
+          "previous_value": null,
+          "change_amount": 2,
+          "change_percentage": null,
+          "driver_explanation": "2 employees were converted from contractor to FTE, increasing payroll headcount and associated costs."
+        },
+        {
+          "variance_type": "benefits",
+          "current_value": null,
+          "previous_value": null,
+          "change_amount": 1,
+          "change_percentage": null,
+          "driver_explanation": "1 benefits enrollment change, likely affecting benefits costs for that employee."
+        }
+      ],
+      "headcount_analysis": {
+        "new_hires": 2,
+        "terminations": 0,
+        "net_change": 2,
+        "turnover_rate": 0.0
+      },
+      "compensation_trends": [
+        {
+          "category": "base salary",
+          "trend": "increasing",
+          "change_percentage": 4.2
+        }
+      ],
+      "key_drivers": [
+        {
+          "driver": "salary increases",
+          "impact": "high",
+          "explanation": "5 employees received pay raises, which substantially increased payroll costs."
+        },
+        {
+          "driver": "contractor to FTE conversions",
+          "impact": "medium",
+          "explanation": "2 headcount increases as employees moved from contract (usually paid outside payroll) to FTE (with payroll and benefits)."
+        },
+        {
+          "driver": "benefits enrollment change",
+          "impact": "low",
+          "explanation": "1 employee's benefits status changed, causing a minor cost adjustment."
+        }
+      ],
+      "recommendations": [
+        "Monitor ongoing impact of salary adjustments on overall payroll budget.",
+        "Assess conversion costs and potential benefit changes for employees moving from contractor to FTE.",
+        "Consider department transfer implications on salary banding and equity.",
+        "Review benefits enrollments periodically for additional changes impacting payroll."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Payroll Change Intelligence Agent",
+      "timestamp": "2024-06-12T15:41:22Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"analysis_period\": \"current period\",\n    \"comparison_period\": \"previous period\",\n    \"overall_change_summary\": {\n      \"total_payroll_change_amount\": null,\n      \"total_payroll_change_percentage\": null,\n      \"headcount_change\": 2,\n      \"headcount_change_percentage\": null\n    },\n    \"variances_detected\": [\n      {\n        \"variance_type\": \"compensation\",\n        \"current_value\": null,\n        \"previous_value\": null,\n        \"change_amount\": null,\n        \"change_percentage\": 4.2,\n        \"driver_explanation\": \"5 employees received salary increases averaging 4.2%, directly increasing total compensation outlay.\"\n      },\n      {\n        \"variance_type\": \"headcount\",\n        \"current_value\": null,\n        \"previous_value\": null,\n        \"change_amount\": 2,\n        \"change_percentage\": null,\n        \"driver_explanation\": \"2 employees were converted from contractor to FTE, increasing payroll headcount and associated costs.\"\n      },\n      {\n        \"variance_type\": \"benefits\",\n        \"current_value\": null,\n        \"previous_value\": null,\n        \"change_amount\": 1,\n        \"change_percentage\": null,\n        \"driver_explanation\": \"1 benefits enrollment change, likely affecting benefits costs for that employee.\"\n      }\n    ],\n    \"headcount_analysis\": {\n      \"new_hires\": 2,\n      \"terminations\": 0,\n      \"net_change\": 2,\n      \"turnover_rate\": 0.0\n    },\n    \"compensation_trends\": [\n      {\n        \"category\": \"base salary\",\n        \"trend\": \"increasing\",\n        \"change_percentage\": 4.2\n      }\n    ],\n    \"key_drivers\": [\n      {\n        \"driver\": \"salary increases\",\n        \"impact\": \"high\",\n        \"explanation\": \"5 employees received pay raises, which substantially increased payroll costs.\"\n      },\n      {\n        \"driver\": \"contractor to FTE conversions\",\n        \"impact\": \"medium\",\n        \"explanation\": \"2 headcount increases as employees moved from contract (usually paid outside payroll) to FTE (with payroll and benefits).\"\n      },\n      {\n        \"driver\": \"benefits enrollment change\",\n        \"impact\": \"low\",\n        \"explanation\": \"1 employee's benefits status changed, causing a minor cost adjustment.\"\n      }\n    ],\n    \"recommendations\": [\n      \"Monitor ongoing impact of salary adjustments on overall payroll budget.\",\n      \"Assess conversion costs and potential benefit changes for employees moving from contractor to FTE.\",\n      \"Consider department transfer implications on salary banding and equity.\",\n      \"Review benefits enrollments periodically for additional changes impacting payroll.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Payroll Change Intelligence Agent\",\n    \"timestamp\": \"2024-06-12T15:41:22Z\"\n  }\n}"
+}

@@ -1,0 +1,74 @@
+{
+  "agent_name": "Compliance & Validation Agent",
+  "agent_id": "6981966c32554bdca2ee31a4",
+  "agent_purpose": "analyzer",
+  "description": "Validates payroll compliance with federal and state wage/hour laws",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "compliance_status": "string",
+      "violations_found": [
+        "any"
+      ],
+      "federal_compliance_score": "number",
+      "state_compliance_score": "number",
+      "overtime_issues": [
+        "any"
+      ],
+      "minimum_wage_violations": [
+        "any"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "compliance_status": "compliant",
+      "violations_found": [],
+      "federal_compliance_score": 1.0,
+      "state_compliance_score": 1.0,
+      "overtime_issues": [],
+      "minimum_wage_violations": [],
+      "recommendations": [
+        "Continue to monitor the duties and salary thresholds to ensure exemption status under both federal (FLSA) and California law.",
+        "Maintain accurate records for exemption justification and health benefit compliance.",
+        "Review job duties periodically to ensure they meet the California white-collar exemption requirements."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Validation Agent",
+      "timestamp": "2024-06-14T18:18:05Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:49:31.907795",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "compliance_status": "compliant",
+      "violations_found": [],
+      "federal_compliance_score": 1.0,
+      "state_compliance_score": 1.0,
+      "overtime_issues": [],
+      "minimum_wage_violations": [],
+      "recommendations": [
+        "Continue to monitor the duties and salary thresholds to ensure exemption status under both federal (FLSA) and California law.",
+        "Maintain accurate records for exemption justification and health benefit compliance.",
+        "Review job duties periodically to ensure they meet the California white-collar exemption requirements."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Validation Agent",
+      "timestamp": "2024-06-14T18:18:05Z"
+    }
+  },
+  "test_passed": true
+}

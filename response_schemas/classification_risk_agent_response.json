@@ -1,0 +1,144 @@
+{
+  "agent_name": "Classification Risk Agent",
+  "agent_id": "6981968232554bdca2ee31a8",
+  "agent_purpose": "analyzer",
+  "description": "Assesses worker classification risks and identifies misclassification issues",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "overall_risk_level": "string",
+      "total_workers_assessed": "number",
+      "misclassification_risks": [
+        {
+          "worker_id": "string",
+          "current_classification": "string",
+          "recommended_classification": "string",
+          "risk_score": "number",
+          "risk_factors": [
+            "string"
+          ],
+          "irs_test_results": {
+            "behavioral_control": "string",
+            "financial_control": "string",
+            "relationship_type": "string"
+          }
+        }
+      ],
+      "high_risk_contractors": [
+        {
+          "contractor_id": "string",
+          "risk_score": "number",
+          "reasons": [
+            "string"
+          ]
+        }
+      ],
+      "compliance_exposure_estimate": "number",
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "overall_risk_level": "high",
+      "total_workers_assessed": 1,
+      "misclassification_risks": [
+        {
+          "worker_id": "Sarah Johnson",
+          "current_classification": "1099",
+          "recommended_classification": "W-2",
+          "risk_score": 0.92,
+          "risk_factors": [
+            "Consistent full-time schedule similar to employees (40 hours/week)",
+            "Paid hourly, not per project or deliverable",
+            "Uses company equipment rather than own",
+            "Reports directly to company manager (strong behavioral control)",
+            "Works predominantly on-site according to company-dictated schedule"
+          ],
+          "irs_test_results": {
+            "behavioral_control": "Company exercises significant control: directs both how and where work is performed",
+            "financial_control": "Hourly pay, provision of equipment, little independent opportunity for profit/loss",
+            "relationship_type": "Ongoing engagement with schedule/control typical of an employee, not a temporary project-based relationship"
+          }
+        }
+      ],
+      "high_risk_contractors": [
+        {
+          "contractor_id": "Sarah Johnson",
+          "risk_score": 0.92,
+          "reasons": [
+            "Worker exhibits strong employee-like characteristics under IRS Common Law and ABC test: company assigns hours, provides tools and direct supervision"
+          ]
+        }
+      ],
+      "compliance_exposure_estimate": 0.9,
+      "recommendations": [
+        "Reclassify Sarah Johnson as a W-2 employee to reduce risk of IRS penalties for misclassification",
+        "Review similar contractor roles for potential misclassification exposure",
+        "Provide compliance training for managers to distinguish between W-2 and 1099 criteria",
+        "Consult legal counsel regarding possible back taxes, benefits, and protections implications"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Classification Risk Agent",
+      "timestamp": "2024-06-14T17:45:34Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:49:45.312322",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "overall_risk_level": "high",
+      "total_workers_assessed": 1,
+      "misclassification_risks": [
+        {
+          "worker_id": "Sarah Johnson",
+          "current_classification": "1099",
+          "recommended_classification": "W-2",
+          "risk_score": 0.92,
+          "risk_factors": [
+            "Consistent full-time schedule similar to employees (40 hours/week)",
+            "Paid hourly, not per project or deliverable",
+            "Uses company equipment rather than own",
+            "Reports directly to company manager (strong behavioral control)",
+            "Works predominantly on-site according to company-dictated schedule"
+          ],
+          "irs_test_results": {
+            "behavioral_control": "Company exercises significant control: directs both how and where work is performed",
+            "financial_control": "Hourly pay, provision of equipment, little independent opportunity for profit/loss",
+            "relationship_type": "Ongoing engagement with schedule/control typical of an employee, not a temporary project-based relationship"
+          }
+        }
+      ],
+      "high_risk_contractors": [
+        {
+          "contractor_id": "Sarah Johnson",
+          "risk_score": 0.92,
+          "reasons": [
+            "Worker exhibits strong employee-like characteristics under IRS Common Law and ABC test: company assigns hours, provides tools and direct supervision"
+          ]
+        }
+      ],
+      "compliance_exposure_estimate": 0.9,
+      "recommendations": [
+        "Reclassify Sarah Johnson as a W-2 employee to reduce risk of IRS penalties for misclassification",
+        "Review similar contractor roles for potential misclassification exposure",
+        "Provide compliance training for managers to distinguish between W-2 and 1099 criteria",
+        "Consult legal counsel regarding possible back taxes, benefits, and protections implications"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Classification Risk Agent",
+      "timestamp": "2024-06-14T17:45:34Z"
+    }
+  },
+  "test_passed": true
+}

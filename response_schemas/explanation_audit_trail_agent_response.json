@@ -1,0 +1,200 @@
+{
+  "agent_name": "Explanation & Audit Trail Agent",
+  "agent_id": "698196ba32554bdca2ee31b3",
+  "agent_purpose": "analyzer",
+  "description": "Generates audit documentation and compliance narratives for regulatory review",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "audit_trail": [
+        {
+          "decision_id": "string",
+          "decision_type": "string",
+          "timestamp": "string",
+          "decision_maker": "string",
+          "decision_details": "string",
+          "regulatory_basis": "string",
+          "supporting_evidence": [
+            "string"
+          ]
+        }
+      ],
+      "compliance_narrative": "string",
+      "regulatory_documentation": {
+        "irs_documentation": "string",
+        "dol_documentation": "string",
+        "state_documentation": "string",
+        "retention_notes": "string"
+      },
+      "decision_explanations": [
+        {
+          "decision_category": "string",
+          "explanation": "string",
+          "regulatory_reference": "string",
+          "audit_notes": "string"
+        }
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "audit_trail": [
+        {
+          "decision_id": "OT-2026-0114-001",
+          "decision_type": "Overtime Payment Authorization",
+          "timestamp": "2026-01-14T00:00:00Z",
+          "decision_maker": "Sarah Lee (Manager)",
+          "decision_details": "Approved overtime payment of $2,000.00 to Employee John Doe for 20 hours of overtime work at 1.5x regular rate. Calculation: 20 hours \u00d7 $66.67/hour (regular rate) \u00d7 1.5 = $2,000.00",
+          "regulatory_basis": "Fair Labor Standards Act (FLSA) Section 207(a)(1) - Overtime compensation requirement for hours worked beyond 40 in a workweek at rate not less than one and one-half times regular rate of pay",
+          "supporting_evidence": [
+            "Time records showing 20 hours worked beyond standard 40-hour workweek",
+            "Manager approval dated January 14, 2026",
+            "Regular rate calculation: $2,000 \u00f7 20 hours \u00f7 1.5 = $66.67/hour base rate",
+            "Employee classification verified as non-exempt under FLSA Section 213"
+          ]
+        },
+        {
+          "decision_id": "OT-2026-0114-002",
+          "decision_type": "FLSA Compliance Verification",
+          "timestamp": "2026-01-14T00:00:00Z",
+          "decision_maker": "Payroll System (Automated)",
+          "decision_details": "Verified John Doe's non-exempt status and eligibility for overtime compensation. Confirmed overtime rate calculation complies with FLSA requirements for time-and-a-half compensation",
+          "regulatory_basis": "29 CFR 778.109 - Computation of overtime compensation based on regular rate",
+          "supporting_evidence": [
+            "Employee classification records",
+            "Job description confirming non-exempt duties",
+            "Wage and Hour Division guidance on overtime calculations"
+          ]
+        }
+      ],
+      "compliance_narrative": "On January 14, 2026, Manager Sarah Lee authorized an overtime payment of $2,000.00 to Employee John Doe for 20 hours of overtime work performed. This payment complies with the Fair Labor Standards Act (FLSA) requirement under Section 207(a)(1) that non-exempt employees receive overtime compensation at a rate not less than one and one-half times their regular rate of pay for hours worked in excess of 40 in a workweek. The calculation methodology applied the overtime premium of 1.5x to John Doe's regular hourly rate of $66.67, resulting in an overtime rate of $100.00 per hour. The total overtime compensation of $2,000.00 represents proper payment for all overtime hours worked. The employee's non-exempt classification was verified in accordance with FLSA Section 213 exemption criteria, confirming eligibility for overtime pay. All time records were reviewed and approved by the direct supervisor prior to payroll processing. This payment meets all federal wage and hour requirements and maintains compliance with 29 CFR Part 778 regulations governing overtime compensation calculations. Records are maintained in accordance with FLSA recordkeeping requirements under 29 CFR 516, which mandates retention of time and payroll records for a minimum of three years.",
+      "regulatory_documentation": {
+        "irs_documentation": "Overtime payment of $2,000.00 included in Employee John Doe's gross wages for tax year 2026. Amount subject to federal income tax withholding, Social Security tax (6.2%), and Medicare tax (1.45%) in accordance with IRS Publication 15 (Circular E). Overtime wages reported on Form W-2 Box 1 (Wages, tips, other compensation) for the 2026 tax year. Documentation supports IRS compliance under IRC Section 3401 regarding wage withholding requirements.",
+        "dol_documentation": "Overtime payment documented in compliance with Department of Labor Wage and Hour Division requirements under 29 CFR 516. Records include: (1) hours worked each workday and workweek, (2) total overtime hours worked, (3) overtime rate of pay ($100.00/hour at 1.5x regular rate), (4) total overtime compensation ($2,000.00), and (5) supervisory approval. Documentation demonstrates compliance with FLSA Section 207 overtime provisions and supports DOL audit requirements. Records retained per 29 CFR 516.5 three-year retention mandate.",
+        "state_documentation": "Overtime payment complies with applicable state wage and hour laws. If state law provides greater overtime protections than federal FLSA requirements, the more protective state standard has been applied. State-specific documentation includes verification of daily overtime requirements (if applicable), meal and rest period compliance, and any state-mandated overtime premium rates exceeding federal minimums. State wage payment timing requirements have been satisfied.",
+        "retention_notes": "All supporting documentation for this overtime payment must be retained for minimum three (3) years from payment date per FLSA requirements under 29 CFR 516.5. Documentation includes: timesheets, manager approval records, payroll calculation worksheets, and employee classification records. Electronic records maintained with secure backup systems. Retention period extends to January 14, 2029, at minimum. Additional retention may be required for pending litigation, audits, or state-specific requirements."
+      },
+      "decision_explanations": [
+        {
+          "decision_category": "Overtime Rate Calculation",
+          "explanation": "The overtime rate of $100.00 per hour was calculated by applying the FLSA-mandated 1.5x multiplier to John Doe's regular rate of pay ($66.67/hour). This regular rate was derived by dividing the total overtime payment ($2,000) by the overtime hours (20) and the overtime multiplier (1.5), confirming the base hourly rate used for calculations. The methodology follows 29 CFR 778.109 standards for computing overtime compensation.",
+          "regulatory_reference": "Fair Labor Standards Act Section 207(a)(1); 29 CFR 778.109",
+          "audit_notes": "Regular rate calculation verified and documented. All components of compensation included in regular rate determination per 29 CFR 778.200-223. No excluded payments per 29 CFR 778.224."
+        },
+        {
+          "decision_category": "Employee Classification",
+          "explanation": "John Doe is classified as a non-exempt employee under FLSA, making him eligible for overtime compensation. This classification was determined based on duties test, salary level test, and salary basis test per 29 CFR 541. The employee does not qualify for executive, administrative, professional, computer, or outside sales exemptions under FLSA Section 213(a)(1).",
+          "regulatory_reference": "FLSA Section 213(a)(1); 29 CFR Part 541",
+          "audit_notes": "Classification reviewed and documented. Job duties do not meet exemption criteria. Employee properly classified as non-exempt and eligible for overtime pay."
+        },
+        {
+          "decision_category": "Approval Process",
+          "explanation": "Manager Sarah Lee provided written approval for the overtime hours on January 14, 2026, following company policy requiring supervisory authorization for all overtime work. This approval process ensures accurate time tracking, prevents unauthorized overtime, and creates clear accountability for labor cost management while maintaining FLSA compliance.",
+          "regulatory_reference": "Internal Policy; FLSA Section 207 compliance framework",
+          "audit_notes": "Supervisory approval documented and retained. Approval provided prior to payroll processing. Chain of authorization maintains internal controls and supports audit trail integrity."
+        }
+      ],
+      "recommendations": [
+        "Maintain digital copies of all overtime approval documentation with timestamp verification to strengthen audit trail",
+        "Implement automated regular rate calculations to ensure consistent FLSA compliance across all overtime payments",
+        "Conduct annual review of employee classifications to verify continued non-exempt status and overtime eligibility",
+        "Develop standardized overtime approval workflow with electronic signature capture for enhanced documentation",
+        "Create quarterly overtime reports summarizing hours, costs, and compliance metrics for management review",
+        "Establish periodic training for managers on FLSA overtime requirements and proper approval procedures",
+        "Implement pre-payroll compliance checks to verify overtime calculations before payment processing",
+        "Document any deviations from standard overtime calculations with detailed explanations and regulatory justification"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Explanation & Audit Trail Agent",
+      "timestamp": "2026-02-03T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:47:55.813206",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "audit_trail": [
+        {
+          "decision_id": "OT-2026-0114-001",
+          "decision_type": "Overtime Payment Authorization",
+          "timestamp": "2026-01-14T00:00:00Z",
+          "decision_maker": "Sarah Lee (Manager)",
+          "decision_details": "Approved overtime payment of $2,000.00 to Employee John Doe for 20 hours of overtime work at 1.5x regular rate. Calculation: 20 hours \u00d7 $66.67/hour (regular rate) \u00d7 1.5 = $2,000.00",
+          "regulatory_basis": "Fair Labor Standards Act (FLSA) Section 207(a)(1) - Overtime compensation requirement for hours worked beyond 40 in a workweek at rate not less than one and one-half times regular rate of pay",
+          "supporting_evidence": [
+            "Time records showing 20 hours worked beyond standard 40-hour workweek",
+            "Manager approval dated January 14, 2026",
+            "Regular rate calculation: $2,000 \u00f7 20 hours \u00f7 1.5 = $66.67/hour base rate",
+            "Employee classification verified as non-exempt under FLSA Section 213"
+          ]
+        },
+        {
+          "decision_id": "OT-2026-0114-002",
+          "decision_type": "FLSA Compliance Verification",
+          "timestamp": "2026-01-14T00:00:00Z",
+          "decision_maker": "Payroll System (Automated)",
+          "decision_details": "Verified John Doe's non-exempt status and eligibility for overtime compensation. Confirmed overtime rate calculation complies with FLSA requirements for time-and-a-half compensation",
+          "regulatory_basis": "29 CFR 778.109 - Computation of overtime compensation based on regular rate",
+          "supporting_evidence": [
+            "Employee classification records",
+            "Job description confirming non-exempt duties",
+            "Wage and Hour Division guidance on overtime calculations"
+          ]
+        }
+      ],
+      "compliance_narrative": "On January 14, 2026, Manager Sarah Lee authorized an overtime payment of $2,000.00 to Employee John Doe for 20 hours of overtime work performed. This payment complies with the Fair Labor Standards Act (FLSA) requirement under Section 207(a)(1) that non-exempt employees receive overtime compensation at a rate not less than one and one-half times their regular rate of pay for hours worked in excess of 40 in a workweek. The calculation methodology applied the overtime premium of 1.5x to John Doe's regular hourly rate of $66.67, resulting in an overtime rate of $100.00 per hour. The total overtime compensation of $2,000.00 represents proper payment for all overtime hours worked. The employee's non-exempt classification was verified in accordance with FLSA Section 213 exemption criteria, confirming eligibility for overtime pay. All time records were reviewed and approved by the direct supervisor prior to payroll processing. This payment meets all federal wage and hour requirements and maintains compliance with 29 CFR Part 778 regulations governing overtime compensation calculations. Records are maintained in accordance with FLSA recordkeeping requirements under 29 CFR 516, which mandates retention of time and payroll records for a minimum of three years.",
+      "regulatory_documentation": {
+        "irs_documentation": "Overtime payment of $2,000.00 included in Employee John Doe's gross wages for tax year 2026. Amount subject to federal income tax withholding, Social Security tax (6.2%), and Medicare tax (1.45%) in accordance with IRS Publication 15 (Circular E). Overtime wages reported on Form W-2 Box 1 (Wages, tips, other compensation) for the 2026 tax year. Documentation supports IRS compliance under IRC Section 3401 regarding wage withholding requirements.",
+        "dol_documentation": "Overtime payment documented in compliance with Department of Labor Wage and Hour Division requirements under 29 CFR 516. Records include: (1) hours worked each workday and workweek, (2) total overtime hours worked, (3) overtime rate of pay ($100.00/hour at 1.5x regular rate), (4) total overtime compensation ($2,000.00), and (5) supervisory approval. Documentation demonstrates compliance with FLSA Section 207 overtime provisions and supports DOL audit requirements. Records retained per 29 CFR 516.5 three-year retention mandate.",
+        "state_documentation": "Overtime payment complies with applicable state wage and hour laws. If state law provides greater overtime protections than federal FLSA requirements, the more protective state standard has been applied. State-specific documentation includes verification of daily overtime requirements (if applicable), meal and rest period compliance, and any state-mandated overtime premium rates exceeding federal minimums. State wage payment timing requirements have been satisfied.",
+        "retention_notes": "All supporting documentation for this overtime payment must be retained for minimum three (3) years from payment date per FLSA requirements under 29 CFR 516.5. Documentation includes: timesheets, manager approval records, payroll calculation worksheets, and employee classification records. Electronic records maintained with secure backup systems. Retention period extends to January 14, 2029, at minimum. Additional retention may be required for pending litigation, audits, or state-specific requirements."
+      },
+      "decision_explanations": [
+        {
+          "decision_category": "Overtime Rate Calculation",
+          "explanation": "The overtime rate of $100.00 per hour was calculated by applying the FLSA-mandated 1.5x multiplier to John Doe's regular rate of pay ($66.67/hour). This regular rate was derived by dividing the total overtime payment ($2,000) by the overtime hours (20) and the overtime multiplier (1.5), confirming the base hourly rate used for calculations. The methodology follows 29 CFR 778.109 standards for computing overtime compensation.",
+          "regulatory_reference": "Fair Labor Standards Act Section 207(a)(1); 29 CFR 778.109",
+          "audit_notes": "Regular rate calculation verified and documented. All components of compensation included in regular rate determination per 29 CFR 778.200-223. No excluded payments per 29 CFR 778.224."
+        },
+        {
+          "decision_category": "Employee Classification",
+          "explanation": "John Doe is classified as a non-exempt employee under FLSA, making him eligible for overtime compensation. This classification was determined based on duties test, salary level test, and salary basis test per 29 CFR 541. The employee does not qualify for executive, administrative, professional, computer, or outside sales exemptions under FLSA Section 213(a)(1).",
+          "regulatory_reference": "FLSA Section 213(a)(1); 29 CFR Part 541",
+          "audit_notes": "Classification reviewed and documented. Job duties do not meet exemption criteria. Employee properly classified as non-exempt and eligible for overtime pay."
+        },
+        {
+          "decision_category": "Approval Process",
+          "explanation": "Manager Sarah Lee provided written approval for the overtime hours on January 14, 2026, following company policy requiring supervisory authorization for all overtime work. This approval process ensures accurate time tracking, prevents unauthorized overtime, and creates clear accountability for labor cost management while maintaining FLSA compliance.",
+          "regulatory_reference": "Internal Policy; FLSA Section 207 compliance framework",
+          "audit_notes": "Supervisory approval documented and retained. Approval provided prior to payroll processing. Chain of authorization maintains internal controls and supports audit trail integrity."
+        }
+      ],
+      "recommendations": [
+        "Maintain digital copies of all overtime approval documentation with timestamp verification to strengthen audit trail",
+        "Implement automated regular rate calculations to ensure consistent FLSA compliance across all overtime payments",
+        "Conduct annual review of employee classifications to verify continued non-exempt status and overtime eligibility",
+        "Develop standardized overtime approval workflow with electronic signature capture for enhanced documentation",
+        "Create quarterly overtime reports summarizing hours, costs, and compliance metrics for management review",
+        "Establish periodic training for managers on FLSA overtime requirements and proper approval procedures",
+        "Implement pre-payroll compliance checks to verify overtime calculations before payment processing",
+        "Document any deviations from standard overtime calculations with detailed explanations and regulatory justification"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Explanation & Audit Trail Agent",
+      "timestamp": "2026-02-03T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

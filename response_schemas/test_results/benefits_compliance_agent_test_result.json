@@ -1,0 +1,88 @@
+{
+  "agent_name": "Benefits Compliance Agent",
+  "agent_id": "698197151232615655494127",
+  "test_message": "Verify benefits compliance for: 15 employees eligible for health insurance but not enrolled, 3 employees approaching 401k contribution limits, 2 employees with FSA balances expiring in 30 days.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-03T06:50:23.310350",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "benefits_compliance_status": "review_required",
+      "aca_compliance": {
+        "status": "compliant",
+        "issues": [],
+        "coverage_percentage": 100.0
+      },
+      "retirement_plan_compliance": {
+        "plan_401k_issues": [
+          {
+            "employee_id": "emp_401k_1",
+            "contribution_ytd": 22000.0,
+            "limit": 23000.0,
+            "overage": 0.0,
+            "status": "within_limit"
+          },
+          {
+            "employee_id": "emp_401k_2",
+            "contribution_ytd": 22500.0,
+            "limit": 23000.0,
+            "overage": 0.0,
+            "status": "within_limit"
+          },
+          {
+            "employee_id": "emp_401k_3",
+            "contribution_ytd": 22900.0,
+            "limit": 23000.0,
+            "overage": 0.0,
+            "status": "within_limit"
+          }
+        ],
+        "employer_match_issues": []
+      },
+      "hsa_fsa_compliance": {
+        "hsa_issues": [],
+        "fsa_issues": [
+          {
+            "employee_id": "emp_fsa_1",
+            "contribution_ytd": 2500.0,
+            "limit": 3050.0,
+            "status": "within_limit"
+          },
+          {
+            "employee_id": "emp_fsa_2",
+            "contribution_ytd": 2700.0,
+            "limit": 3050.0,
+            "status": "within_limit"
+          }
+        ]
+      },
+      "plan_rule_violations": [
+        {
+          "plan_type": "health_insurance",
+          "violation": "15 eligible employees not enrolled. Confirm waivers or document declinations for ACA and ERISA compliance.",
+          "affected_employees": 15,
+          "severity": "high"
+        },
+        {
+          "plan_type": "fsa",
+          "violation": "2 employees have FSA balances expiring in 30 days. Remind affected employees of the use-it-or-lose-it rule and grace period/carryover policy.",
+          "affected_employees": 2,
+          "severity": "medium"
+        }
+      ],
+      "total_violations": 2,
+      "recommendations": [
+        "Obtain documentation of health insurance waivers or declinations for the 15 eligible but unenrolled employees to ensure ACA/ERISA compliance.",
+        "Alert the 2 employees with expiring FSA balances about the upcoming deadline and explain any grace period/carryover feature per plan rules.",
+        "Monitor the 3 employees close to the 401(k) contribution limit and prevent contributions exceeding $23,000 for 2024."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Benefits Compliance Agent",
+      "timestamp": "2024-06-06T20:01:15Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"benefits_compliance_status\": \"review_required\",\n    \"aca_compliance\": {\n      \"status\": \"compliant\",\n      \"issues\": [],\n      \"coverage_percentage\": 100.0\n    },\n    \"retirement_plan_compliance\": {\n      \"plan_401k_issues\": [\n        {\n          \"employee_id\": \"emp_401k_1\",\n          \"contribution_ytd\": 22000.0,\n          \"limit\": 23000.0,\n          \"overage\": 0.0,\n          \"status\": \"within_limit\"\n        },\n        {\n          \"employee_id\": \"emp_401k_2\",\n          \"contribution_ytd\": 22500.0,\n          \"limit\": 23000.0,\n          \"overage\": 0.0,\n          \"status\": \"within_limit\"\n        },\n        {\n          \"employee_id\": \"emp_401k_3\",\n          \"contribution_ytd\": 22900.0,\n          \"limit\": 23000.0,\n          \"overage\": 0.0,\n          \"status\": \"within_limit\"\n        }\n      ],\n      \"employer_match_issues\": []\n    },\n    \"hsa_fsa_compliance\": {\n      \"hsa_issues\": [],\n      \"fsa_issues\": [\n        {\n          \"employee_id\": \"emp_fsa_1\",\n          \"contribution_ytd\": 2500.0,\n          \"limit\": 3050.0,\n          \"status\": \"within_limit\"\n        },\n        {\n          \"employee_id\": \"emp_fsa_2\",\n          \"contribution_ytd\": 2700.0,\n          \"limit\": 3050.0,\n          \"status\": \"within_limit\"\n        }\n      ]\n    },\n    \"plan_rule_violations\": [\n      {\n        \"plan_type\": \"health_insurance\",\n        \"violation\": \"15 eligible employees not enrolled. Confirm waivers or document declinations for ACA and ERISA compliance.\",\n        \"affected_employees\": 15,\n        \"severity\": \"high\"\n      },\n      {\n        \"plan_type\": \"fsa\",\n        \"violation\": \"2 employees have FSA balances expiring in 30 days. Remind affected employees of the use-it-or-lose-it rule and grace period/carryover policy.\",\n        \"affected_employees\": 2,\n        \"severity\": \"medium\"\n      }\n    ],\n    \"total_violations\": 2,\n    \"recommendations\": [\n      \"Obtain documentation of health insurance waivers or declinations for the 15 eligible but unenrolled employees to ensure ACA/ERISA compliance.\",\n      \"Alert the 2 employees with expiring FSA balances about the upcoming deadline and explain any grace period/carryover feature per plan rules.\",\n      \"Monitor the 3 employees close to the 401(k) contribution limit and prevent contributions exceeding $23,000 for 2024.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Benefits Compliance Agent\",\n    \"timestamp\": \"2024-06-06T20:01:15Z\"\n  }\n}"
+}

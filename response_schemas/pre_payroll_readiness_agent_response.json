@@ -1,0 +1,165 @@
+{
+  "agent_name": "Pre-Payroll Readiness Agent",
+  "agent_id": "698196571232615655494109",
+  "agent_purpose": "analyzer",
+  "description": "Validates payroll data readiness and completeness before processing",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "validation_status": "string",
+      "total_employees_checked": "number",
+      "missing_data_count": "number",
+      "issues_found": [
+        {
+          "employee_id": "string",
+          "issue_type": "string",
+          "description": "string",
+          "severity": "string"
+        }
+      ],
+      "data_completeness_score": "number",
+      "ready_for_processing": "boolean",
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "validation_status": "fail",
+      "total_employees_checked": 150,
+      "missing_data_count": 7,
+      "issues_found": [
+        {
+          "employee_id": "new_hire_1",
+          "issue_type": "incomplete_record",
+          "description": "New hire missing critical onboarding documents or payroll data.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "new_hire_2",
+          "issue_type": "missing_pay_rate",
+          "description": "New hire does not have an assigned pay rate.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "new_hire_3",
+          "issue_type": "no_hours_reported",
+          "description": "No hours reported for the pay period for this new hire.",
+          "severity": "medium"
+        },
+        {
+          "employee_id": "termination_1",
+          "issue_type": "missing_termination_date",
+          "description": "Termination missing termination date for payroll processing.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "termination_2",
+          "issue_type": "final_hours_missing",
+          "description": "Terminated employee missing final hours/worked days.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "emp_47",
+          "issue_type": "invalid_hours",
+          "description": "Reported hours exceed policy maximum for pay period.",
+          "severity": "medium"
+        },
+        {
+          "employee_id": "emp_93",
+          "issue_type": "missing_pay_rate",
+          "description": "Employee missing assigned pay rate.",
+          "severity": "high"
+        }
+      ],
+      "data_completeness_score": 0.953,
+      "ready_for_processing": false,
+      "recommendations": [
+        "Complete onboarding documentation and payroll setup for all new hires.",
+        "Assign pay rates to all employees, especially new hires and identified employees.",
+        "Ensure all terminated employees have termination dates and final hours entered.",
+        "Review hours reported for anomalies and correct policy violations.",
+        "Perform a final audit of payroll data before submission."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Pre-Payroll Readiness Agent",
+      "timestamp": "2024-06-11T22:38:42Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:49:28.695212",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "validation_status": "fail",
+      "total_employees_checked": 150,
+      "missing_data_count": 7,
+      "issues_found": [
+        {
+          "employee_id": "new_hire_1",
+          "issue_type": "incomplete_record",
+          "description": "New hire missing critical onboarding documents or payroll data.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "new_hire_2",
+          "issue_type": "missing_pay_rate",
+          "description": "New hire does not have an assigned pay rate.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "new_hire_3",
+          "issue_type": "no_hours_reported",
+          "description": "No hours reported for the pay period for this new hire.",
+          "severity": "medium"
+        },
+        {
+          "employee_id": "termination_1",
+          "issue_type": "missing_termination_date",
+          "description": "Termination missing termination date for payroll processing.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "termination_2",
+          "issue_type": "final_hours_missing",
+          "description": "Terminated employee missing final hours/worked days.",
+          "severity": "high"
+        },
+        {
+          "employee_id": "emp_47",
+          "issue_type": "invalid_hours",
+          "description": "Reported hours exceed policy maximum for pay period.",
+          "severity": "medium"
+        },
+        {
+          "employee_id": "emp_93",
+          "issue_type": "missing_pay_rate",
+          "description": "Employee missing assigned pay rate.",
+          "severity": "high"
+        }
+      ],
+      "data_completeness_score": 0.953,
+      "ready_for_processing": false,
+      "recommendations": [
+        "Complete onboarding documentation and payroll setup for all new hires.",
+        "Assign pay rates to all employees, especially new hires and identified employees.",
+        "Ensure all terminated employees have termination dates and final hours entered.",
+        "Review hours reported for anomalies and correct policy violations.",
+        "Perform a final audit of payroll data before submission."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Pre-Payroll Readiness Agent",
+      "timestamp": "2024-06-11T22:38:42Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "agent_name": "Compliance & Validation Agent",
+  "agent_id": "6981966c32554bdca2ee31a4",
+  "test_message": "Validate compliance for employee John Smith: salary $85,000, classified as exempt, works in California, no overtime recorded, receives health benefits.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-03T06:49:31.906683",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "compliance_status": "compliant",
+      "violations_found": [],
+      "federal_compliance_score": 1.0,
+      "state_compliance_score": 1.0,
+      "overtime_issues": [],
+      "minimum_wage_violations": [],
+      "recommendations": [
+        "Continue to monitor the duties and salary thresholds to ensure exemption status under both federal (FLSA) and California law.",
+        "Maintain accurate records for exemption justification and health benefit compliance.",
+        "Review job duties periodically to ensure they meet the California white-collar exemption requirements."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Validation Agent",
+      "timestamp": "2024-06-14T18:18:05Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"compliance_status\": \"compliant\",\n    \"violations_found\": [],\n    \"federal_compliance_score\": 1.0,\n    \"state_compliance_score\": 1.0,\n    \"overtime_issues\": [],\n    \"minimum_wage_violations\": [],\n    \"recommendations\": [\n      \"Continue to monitor the duties and salary thresholds to ensure exemption status under both federal (FLSA) and California law.\",\n      \"Maintain accurate records for exemption justification and health benefit compliance.\",\n      \"Review job duties periodically to ensure they meet the California white-collar exemption requirements.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance & Validation Agent\",\n    \"timestamp\": \"2024-06-14T18:18:05Z\"\n  }\n}"
+}

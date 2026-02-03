@@ -1,0 +1,197 @@
+{
+  "agent_name": "Anomaly Detection Agent",
+  "agent_id": "698196a41232615655494118",
+  "agent_purpose": "analyzer",
+  "description": "Detects anomalies, outliers, and potential fraud indicators in payroll data",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "anomaly_detection_status": "string",
+      "total_records_analyzed": "number",
+      "anomalies_found": [
+        {
+          "anomaly_type": "string",
+          "employee_id": "string",
+          "description": "string",
+          "severity": "string",
+          "expected_value": "number",
+          "actual_value": "number",
+          "deviation_percentage": "number"
+        }
+      ],
+      "duplicate_payments": [
+        "any"
+      ],
+      "fraud_risk_indicators": [
+        {
+          "employee_id": "string",
+          "indicator_type": "string",
+          "risk_score": "number",
+          "details": "string"
+        }
+      ],
+      "statistical_summary": {
+        "mean_pay": "number",
+        "std_deviation": "number",
+        "outlier_threshold": "number"
+      },
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "anomaly_detection_status": "critical_issues",
+      "total_records_analyzed": 3,
+      "anomalies_found": [
+        {
+          "anomaly_type": "outlier",
+          "employee_id": "12345",
+          "description": "Overtime hours (80) significantly exceed the usual average (5 hours).",
+          "severity": "critical",
+          "expected_value": 5.0,
+          "actual_value": 80.0,
+          "deviation_percentage": 1500.0
+        },
+        {
+          "anomaly_type": "fraud_indicator",
+          "employee_id": "67890",
+          "description": "Salary employee recorded with overtime entries, which is unusual for salaried pay structures.",
+          "severity": "high",
+          "expected_value": 0.0,
+          "actual_value": 1.0,
+          "deviation_percentage": 0.0
+        },
+        {
+          "anomaly_type": "fraud_indicator",
+          "employee_id": "11111",
+          "description": "Multiple (3) direct deposits sent to different accounts in same pay period, potential account manipulation.",
+          "severity": "critical",
+          "expected_value": 1.0,
+          "actual_value": 3.0,
+          "deviation_percentage": 200.0
+        }
+      ],
+      "duplicate_payments": [],
+      "fraud_risk_indicators": [
+        {
+          "employee_id": "12345",
+          "indicator_type": "Excessive Overtime",
+          "risk_score": 0.95,
+          "details": "Overtime hours are 16x the historical norm for this employee."
+        },
+        {
+          "employee_id": "67890",
+          "indicator_type": "Salaried Overtime",
+          "risk_score": 0.8,
+          "details": "Salaried employees typically do not receive or report overtime."
+        },
+        {
+          "employee_id": "11111",
+          "indicator_type": "Multiple Direct Deposits",
+          "risk_score": 0.99,
+          "details": "Direct deposits split across three different accounts; may indicate possible payroll redirection or fraud."
+        }
+      ],
+      "statistical_summary": {
+        "mean_pay": 0.0,
+        "std_deviation": 0.0,
+        "outlier_threshold": 0.0
+      },
+      "recommendations": [
+        "Immediately review the overtime approval and timesheets for employee 12345.",
+        "Audit why a salaried employee (67890) has overtime recorded.",
+        "Investigate the account details and authorization for employee 11111's multiple direct deposits.",
+        "Place transaction holds if fraudulent activity is confirmed.",
+        "Implement tighter controls on payroll changes and approval routing."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Anomaly Detection Agent",
+      "timestamp": "2024-06-12T16:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-03T06:49:53.121064",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "anomaly_detection_status": "critical_issues",
+      "total_records_analyzed": 3,
+      "anomalies_found": [
+        {
+          "anomaly_type": "outlier",
+          "employee_id": "12345",
+          "description": "Overtime hours (80) significantly exceed the usual average (5 hours).",
+          "severity": "critical",
+          "expected_value": 5.0,
+          "actual_value": 80.0,
+          "deviation_percentage": 1500.0
+        },
+        {
+          "anomaly_type": "fraud_indicator",
+          "employee_id": "67890",
+          "description": "Salary employee recorded with overtime entries, which is unusual for salaried pay structures.",
+          "severity": "high",
+          "expected_value": 0.0,
+          "actual_value": 1.0,
+          "deviation_percentage": 0.0
+        },
+        {
+          "anomaly_type": "fraud_indicator",
+          "employee_id": "11111",
+          "description": "Multiple (3) direct deposits sent to different accounts in same pay period, potential account manipulation.",
+          "severity": "critical",
+          "expected_value": 1.0,
+          "actual_value": 3.0,
+          "deviation_percentage": 200.0
+        }
+      ],
+      "duplicate_payments": [],
+      "fraud_risk_indicators": [
+        {
+          "employee_id": "12345",
+          "indicator_type": "Excessive Overtime",
+          "risk_score": 0.95,
+          "details": "Overtime hours are 16x the historical norm for this employee."
+        },
+        {
+          "employee_id": "67890",
+          "indicator_type": "Salaried Overtime",
+          "risk_score": 0.8,
+          "details": "Salaried employees typically do not receive or report overtime."
+        },
+        {
+          "employee_id": "11111",
+          "indicator_type": "Multiple Direct Deposits",
+          "risk_score": 0.99,
+          "details": "Direct deposits split across three different accounts; may indicate possible payroll redirection or fraud."
+        }
+      ],
+      "statistical_summary": {
+        "mean_pay": 0.0,
+        "std_deviation": 0.0,
+        "outlier_threshold": 0.0
+      },
+      "recommendations": [
+        "Immediately review the overtime approval and timesheets for employee 12345.",
+        "Audit why a salaried employee (67890) has overtime recorded.",
+        "Investigate the account details and authorization for employee 11111's multiple direct deposits.",
+        "Place transaction holds if fraudulent activity is confirmed.",
+        "Implement tighter controls on payroll changes and approval routing."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Anomaly Detection Agent",
+      "timestamp": "2024-06-12T16:30:00Z"
+    }
+  },
+  "test_passed": true
+}
